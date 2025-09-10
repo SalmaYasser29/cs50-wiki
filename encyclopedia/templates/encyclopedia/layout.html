@@ -1,0 +1,241 @@
+<!-- layout.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{% block title %}Wiki{% endblock %}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      /* General Body and Layout */
+      body {
+        font-family: "Roboto", Arial, sans-serif; /* Example: Change font */
+        margin: 0;
+        padding: 0;
+        display: flex;
+        min-height: 100vh; /* Ensure body takes full viewport height */
+        background-color: #f8f8f8; /* Lighter background for the whole page */
+        color: #333; /* Default text color */
+        line-height: 1.6; /* Improve readability */
+      }
+
+      .sidebar {
+        width: 250px; /* Slightly wider sidebar */
+        background: #e0e0e0; /* Slightly darker grey for sidebar */
+        padding: 20px;
+        min-height: 100vh;
+        box-sizing: border-box;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+      }
+
+      .content {
+        flex: 1;
+        padding: 30px; /* More padding for content area */
+        margin: 0 auto; /* Center content if max-width is set */
+      }
+
+      /* Headings */
+      h1,
+      h2,
+      h3 {
+        color: #2c3e50; /* Darker color for headings */
+        margin-top: 0;
+        margin-bottom: 15px;
+      }
+
+      h1 {
+        font-size: 2.2em;
+        border-bottom: 2px solid #ccc; /* Add a subtle line under main headings */
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+      }
+
+      h2 {
+        font-size: 1.8em;
+      }
+
+      h3 {
+        font-size: 1.4em;
+        margin-top: 25px;
+      }
+
+      /* Links */
+      a {
+        color: #3498db; /* A more vibrant blue for links */
+        text-decoration: none;
+        transition: color 0.3s ease; /* Smooth transition for hover effect */
+      }
+
+      a:hover {
+        text-decoration: underline;
+        color: #2980b9; /* Slightly darker blue on hover */
+      }
+
+      /* Lists */
+      .entry-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .entry-list li {
+        margin-bottom: 8px; /* Spacing between list items */
+      }
+
+      /* Forms */
+      form {
+        margin-top: 20px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #555;
+      }
+
+      input[type="text"],
+      textarea {
+        width: calc(100% - 20px); /* Adjust width for padding */
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box; /* Include padding and border in the element's total width and height */
+        font-size: 1em;
+      }
+
+      textarea {
+        resize: vertical; /* Allow vertical resizing */
+      }
+
+      button[type="submit"] {
+        background-color: #28a745; /* Green button for save/submit */
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color 0.3s ease;
+      }
+
+      button[type="submit"]:hover {
+        background-color: #218838; /* Darker green on hover */
+      }
+
+      /* Specific elements from layout.html */
+      .sidebar h2 a {
+        color: #2c3e50; /* Match heading color */
+        text-decoration: none;
+      }
+
+      .sidebar h2 a:hover {
+        text-decoration: none; /* No underline for wiki title */
+      }
+
+      .sidebar hr {
+        border: 0;
+        height: 1px;
+        background: #ccc;
+        margin: 20px 0;
+      }
+
+      .sidebar p a {
+        display: block; /* Make links block-level for better click area */
+        padding: 5px 0;
+      }
+
+      /* Search input field styling */
+      .sidebar form input[name="q"] {
+        width: 100%;
+        padding: 10px 40px 10px 12px; /* padding right for icon space */
+        border: 1.5px solid #ccc;
+        border-radius: 25px;
+        font-size: 1em;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        background-color: #fff;
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 20px 20px;
+      }
+
+      /* Focus state */
+      .sidebar form input[name="q"]:focus {
+        border-color: #3498db;
+        box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        outline: none;
+        background-color: #fff;
+      }
+
+      /* Optional: Add a search icon inside the input */
+      .sidebar form input[name="q"] {
+        background-image: url('data:image/svg+xml;utf8,<svg fill="%23666" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 001.48-5.34C15.07 5.59 12.48 3 9.25 3S3.43 5.59 3.43 8.39c0 2.8 2.59 5.39 5.82 5.39a6.471 6.471 0 005.34-1.48l.27.28v.79l4.25 4.25 1.5-1.5-4.25-4.25zM9.25 13c-2.02 0-3.68-1.66-3.68-3.68S7.23 5.64 9.25 5.64s3.68 1.66 3.68 3.68-1.66 3.68-3.68 3.68z"/></svg>');
+      }
+
+      /* Error Page Specifics */
+      .error-message {
+        color: #e74c3c; /* Red for error messages */
+        font-weight: bold;
+      }
+
+      /* Article content (for entry.html) */
+      article {
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        body {
+          flex-direction: column; /* Stack sidebar and content vertically */
+        }
+
+        .sidebar {
+          width: 100%; /* Full width sidebar on small screens */
+          min-height: auto; /* Remove min-height */
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Shadow at the bottom */
+          padding-bottom: 10px;
+        }
+
+        .content {
+          padding: 20px;
+          margin: 0; /* Remove auto margin */
+          max-width: 100%; /* Full width content */
+        }
+
+        .sidebar form input[name="q"] {
+          width: calc(100% - 12px); /* Adjust for padding */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2><a href="{% url 'index' %}">Wiki</a></h2>
+
+      <form action="{% url 'search' %}" method="get">
+        <input name="q" placeholder="Search" style="width: 100%" />
+        <button type="submit" style="margin-top: 6px">Search</button>
+      </form>
+
+      <hr />
+      <p><a href="{% url 'new_page' %}">Create New Page</a></p>
+      <p><a href="{% url 'random_page' %}">Random Page</a></p>
+      <hr />
+      <h3>All Pages</h3>
+      <ul class="entry-list">
+        {% for entry in all_entries %}
+        <li><a href="{% url 'entry' title=entry %}">{{ entry }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="content">{% block body %}{% endblock %}</div>
+  </body>
+</html>
